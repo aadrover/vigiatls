@@ -21,5 +21,9 @@ cabecera($c, "Cómo está hecho {$c['nombre']}"); ?>
 <p>No hay JavaScript, cookies, tipografías externas ni analítica. La política de contenido lo impide aunque algo se colara.</p>
 <h2>Lo que no comprueba</h2>
 <p>No busca vulnerabilidades ni revisa el resto de la web. La cadena analizada es la que envía el servidor, y un navegador puede encontrar otra alternativa. Si la web usa una red de distribución, se analiza esa red y no el servidor de origen.</p>
+<?php if ($c['codigo']) { ?>
+<h2>Puedes comprobarlo</h2>
+<p>El <a href="<?= h($c['codigo']) ?>">código está en GitHub</a>, con las pruebas que simulan certificados caducados, incompletos o revocados, respuestas falsificadas e intentos de llegar a redes internas.</p>
+<?php } ?>
 </main>
 <?php pie($c);

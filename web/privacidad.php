@@ -16,7 +16,7 @@ cabecera($c, "Aviso legal y privacidad de {$c['nombre']}"); ?>
 <p>Las opiniones son personales y no representan a las organizaciones en las que trabajo, colaboro o he colaborado.</p>
 
 <h2>Propiedad intelectual</h2>
-<p>Salvo indicación contraria, los textos propios se publican bajo licencia <a href="https://creativecommons.org/licenses/by-nd/4.0/deed.es">CC BY-ND 4.0</a>. Las imágenes, marcas y materiales de terceros pertenecen a sus titulares. Se usan la tipografía Open Sans (licencia SIL OFL) y la lista de autoridades de confianza de Mozilla (licencia MPL 2.0).</p>
+<p>Salvo indicación contraria, los textos propios se publican bajo licencia <a href="https://creativecommons.org/licenses/by-nd/4.0/deed.es">CC BY-ND 4.0</a><?php if ($c['codigo']) echo ' y el <a href="' . h($c['codigo']) . '">código</a>, bajo licencia MIT'; ?>. Las imágenes, marcas y materiales de terceros pertenecen a sus titulares. Se usan la tipografía Open Sans (licencia SIL OFL) y la lista de autoridades de confianza de Mozilla (licencia MPL 2.0).</p>
 
 <h2>Privacidad</h2>
 <p><strong>Responsable:</strong> <?= h($c['autor']) ?> (<?= $correo ?>).</p>
