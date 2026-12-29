@@ -6,6 +6,7 @@ function h(string $t): string { return htmlspecialchars($t, ENT_QUOTES | ENT_SUB
 function cabecera(array $c, string $titulo, bool $indexar = true): void {
     header('Content-Type: text/html; charset=utf-8');
     header("Content-Security-Policy: default-src 'none'; style-src 'self'; font-src 'self'; img-src 'self'; form-action 'self'; base-uri 'none'; frame-ancestors 'none'");
+    header('Strict-Transport-Security: max-age=31536000'); // un año solo por HTTPS; no afecta a otros subdominios
     header('X-Content-Type-Options: nosniff');
     header('Referrer-Policy: no-referrer');
     header('Permissions-Policy: camera=(), microphone=(), geolocation=()');
