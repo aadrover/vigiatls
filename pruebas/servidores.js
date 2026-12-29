@@ -6,5 +6,7 @@ m('bueno',{minVersion:'TLSv1',maxVersion:'TLSv1.2',ecdhCurve:'X25519'});m('bueno
 const d=(a,b)=>m(a,{key:[a,b].map(n=>fs.readFileSync(n+'.key')),cert:[a,b].map(n=>fs.readFileSync(n+'.crt'))});
 d('bueno','ec_p256largo');d('bueno','ec_p256corto');d('bueno','ec_caducado');d('bueno','ec_bueno');m('ec_bueno');
 net.createServer(c=>{c.on('error',()=>{});c.end('hola')}).listen(p++);
+// Responde byte a byte para intentar retener la conexion. Se rinde a los 6 segundos para que la prueba siempre acabe.
+net.createServer(c=>{c.on('error',()=>{});c.write(Buffer.from([0x16,3,3,0xff,0xff]));const g=setInterval(()=>c.write('\0'),100);setTimeout(()=>c.end(),6000);c.on('close',()=>clearInterval(g))}).listen(9130);
 
 console.log('listos');

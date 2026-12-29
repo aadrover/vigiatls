@@ -60,6 +60,9 @@ else {
         ksort($sale); if (is_array($esperado)) ksort($esperado);
         prueba($n, $sale, $esperado);
     }
+    $t = microtime(true);
+    prueba('respuesta byte a byte: sin determinar', sonda('web.ejemplo.com', '127.0.0.1', 9130, 0x0304, null, 1.0), null);
+    prueba('respuesta byte a byte: respeta el tiempo', microtime(true) - $t < 2.5, true);
 }
 echo $mal ? "\n$mal pruebas fallan\n" : "\nTodas las pruebas salen bien\n";
 exit($mal ? 1 : 0);

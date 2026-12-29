@@ -119,9 +119,13 @@ function autoridades_p256(array $cadena): array {
 
 /* ---------- Sondas TLS hechas a mano ---------- */
 
-function leer_bytes($s, int $n): string {
+/** Lee hasta $n bytes sin pasar de la hora $hasta, aunque el servidor responda byte a byte. */
+function leer_bytes($s, int $n, float $hasta): string {
     $b = '';
     while (strlen($b) < $n) {
+        $queda = $hasta - microtime(true);
+        if ($queda <= 0) break;
+        stream_set_timeout($s, (int)$queda, (int)(($queda - (int)$queda) * 1e6));
         $x = fread($s, $n - strlen($b));
         if ($x === false || $x === '') break;
         $b .= $x;
@@ -154,18 +158,20 @@ function sonda(string $host, string $ip, int $puerto, int $version, ?int $grupo,
         . pack('n', strlen($cifrados)) . $cifrados . "\x01\x00" . pack('n', strlen($e)) . $e;
     $hola = "\x01" . substr(pack('N', strlen($cuerpo)), 1) . $cuerpo;
 
+    $hasta = microtime(true) + $espera;                         // limite para toda la sonda, no para cada lectura
     $s = @stream_socket_client('tcp://' . direccion($ip, $puerto), $n, $m, $espera);
     if (!$s) return null;
-    stream_set_timeout($s, (int)ceil($espera));
     @fwrite($s, "\x16\x03\x01" . pack('n', strlen($hola)) . $hola);
     for ($v = 0; $v < 3; $v++) {
-        $cab = leer_bytes($s, 5);
+        $cab = leer_bytes($s, 5, $hasta);
         if (strlen($cab) < 5) {
-            $lento = stream_get_meta_data($s)['timed_out'];
+            $lento = stream_get_meta_data($s)['timed_out'] || microtime(true) >= $hasta;
             fclose($s);
             return $lento ? null : false;                       // cerrar la conexion equivale a rechazar
         }
-        $r = leer_bytes($s, unpack('n', substr($cab, 3, 2))[1]);
+        $largo = unpack('n', substr($cab, 3, 2))[1];
+        $r = leer_bytes($s, $largo, $hasta);
+        if (strlen($r) < $largo) { fclose($s); return null; }   // respuesta a medias: no se puede saber
         if ($cab[0] === "\x15" && strlen($r) === 2 && $r[0] === "\x01") continue; // aviso leve: seguir leyendo
         break;
     }
