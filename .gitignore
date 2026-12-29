@@ -1,0 +1,14 @@
+# Datos que genera la herramienta al funcionar
+web/inc/datos/*
+!web/inc/datos/.gitkeep
+
+# Nunca subir claves ni contraseñas
+*.key
+.env
+
+__pycache__/
+.claude/settings.local.json
+
+# Notas internas para trabajar en local
+CLAUDE.md
+CLAUDE.local.md

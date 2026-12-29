@@ -1,0 +1,7 @@
+Options -Indexes
+DirectoryIndex index.php
+RewriteEngine On
+RewriteRule ^inc(/|$) - [F,L]
+# Cuando el certificado de tu propio dominio funcione, quita la almohadilla de estas dos lineas:
+#RewriteCond %{HTTPS} !=on
+#RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [R=301,L]
