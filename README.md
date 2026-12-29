@@ -1,5 +1,7 @@
 # VigíaTLS
 
+[![Pruebas](https://github.com/aadrover/vigiatls/actions/workflows/pruebas.yml/badge.svg?branch=main)](https://github.com/aadrover/vigiatls/actions/workflows/pruebas.yml)
+
 Comprueba el certificado TLS de una web y explica el resultado en lenguaje claro. Es una herramienta de [Securizando](https://securizando.com).
 
 **Pruébala en [tls.securizando.com](https://tls.securizando.com).**
@@ -49,10 +51,12 @@ Crea certificados y servidores de laboratorio y comprueba cada caso: caducados, 
 
 ## Seguridad
 
-Si encuentras un fallo de seguridad, escribe a andreu@securizando.com antes de publicarlo.
+Si encuentras un fallo de seguridad, avísame en privado antes de publicarlo. En [SECURITY.md](SECURITY.md) explico cómo.
 
-## Materiales de terceros
+## Licencia
 
-Open Sans (SIL OFL) y la lista de autoridades de Mozilla, del paquete certifi (MPL 2.0). El logo y el nombre Securizando no se pueden reutilizar.
+El código se publica bajo licencia [MIT](LICENSE).
+
+Incluye materiales de terceros con su propia licencia: Open Sans (SIL OFL) y la lista de autoridades de Mozilla, del paquete certifi (MPL 2.0). El logo y el nombre Securizando no se pueden reutilizar.
 
 Desarrollado con ayuda de Claude.
